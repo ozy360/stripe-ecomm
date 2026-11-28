@@ -5,7 +5,7 @@ import ProductsTwo from "@/components/home/productstwo";
 import Footer from "@/components/footer";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-
+export const dynamic = "force-dynamic";
 export default function Home() {
   const brandName = process.env.NEXT_PUBLIC_BRAND_NAME || "LuxeComm";
   return (
