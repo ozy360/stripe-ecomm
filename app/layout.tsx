@@ -29,7 +29,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className="text-lg-all 2xl:mx-auto 2xl:max-w-7xl">
+          <div className="text-lg-all">
             {children}
           </div>
         </ThemeProvider>
