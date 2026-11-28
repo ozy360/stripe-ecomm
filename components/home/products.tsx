@@ -14,7 +14,6 @@ export default async function ProductsOne() {
     if (!res.ok) throw new Error("Failed to fetch products");
 
     const data = await res.json();
-    console.log(data)
     if (Array.isArray(data)) {
       products = data;
     } else if (data.products) {
