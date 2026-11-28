@@ -1,32 +1,10 @@
 import SwiperCarouselClient from "../caurosel";
+import { getAllProducts } from "@/app/products/products";
 
 export default async function ProductsTwo() {
-  let products = [];
+  const products = await getAllProducts();
 
-  try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000"}/api/products?isActive=true`,
-      {
-        cache: "no-store",
-      },
-    );
+  if (products.length <= 5) return null;
 
-    if (!res.ok) throw new Error("Failed to fetch products");
-
-    const data = await res.json();
-    if (Array.isArray(data)) {
-      products = data;
-    } else if (data.products) {
-      products = data.products;
-    }
-  } catch (error) {
-    console.error("Failed to fetch products", error);
-  }
-
-  return (
-    products &&
-    products.length > 5 && (
-      <SwiperCarouselClient items={products.splice(5, 10)} />
-    )
-  );
+  return <SwiperCarouselClient items={products.slice(5, 10)} />;
 }
